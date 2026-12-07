@@ -6,12 +6,24 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `AiChatStrings`, the view's texts and date formats, in English, Spanish, Portuguese, French and German.
+  `AiChatView.Strings` and `MarkdownView.Strings` follow the device's language by default; set one of the built-in
+  languages or change texts with `with`.
+- Copy on the user's messages (`AiChatCopyQuestion`).
+- `AiChatView.ShowTimestamps`: questions and answers show when they were sent (`10:15`, `Yesterday 18:40`, `Mon 18:40`,
+  `Nov 24`, `Nov 24, 2025`). The session sets `ChatMessage.CreatedAt` on the messages it adds, so saved conversations
+  keep the times.
+
 ### Changed
 
 - **Breaking:** the package targets .NET 11 and .NET MAUI 11 (`net11.0-android`, `-ios`, `-maccatalyst`,
   `-windows10.0.19041.0`) and needs Microsoft.Maui.Controls 11.0.0 or later. The minimum Android version is 7.0 (API 24)
   and the minimum Mac Catalyst version is 17, as .NET 11 requires.
 - Microsoft.Extensions.AI.Abstractions 11.0.1 and Markdig 1.6.0.
+- **Breaking:** `AiChatView.Placeholder` is `null` by default and then shows `Strings.Placeholder`. The view's texts
+  follow the device's language instead of always being English.
 
 ## [1.0.1] - 2026-11-10
 
