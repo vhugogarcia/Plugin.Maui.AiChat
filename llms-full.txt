@@ -5,12 +5,12 @@ the mistakes to avoid. Everything not listed here does not exist.
 
 ## Setup
 
-- Package: `dotnet add package Plugin.Maui.AiChat`. Needs .NET 10 and .NET MAUI 10 (`net10.0-android`, `-ios`,
-  `-maccatalyst`, `-windows10.0.19041.0`). Minimum Android 5.0, iOS 15, Mac Catalyst 15, Windows 10 1809.
+- Package: `dotnet add package Plugin.Maui.AiChat`. Needs .NET 11 and .NET MAUI 11 (`net11.0-android`, `-ios`,
+  `-maccatalyst`, `-windows10.0.19041.0`). Minimum Android 7.0, iOS 15, Mac Catalyst 17, Windows 10 1809.
 - No registration: there is no `UseAiChat()`; the views are made of standard MAUI controls.
 - Namespace: `Plugin.Maui.AiChat` (C#), `xmlns:chat="clr-namespace:Plugin.Maui.AiChat;assembly=Plugin.Maui.AiChat"`
   (XAML).
-- Dependencies: Microsoft.Maui.Controls ≥ 10.0.0, Microsoft.Extensions.AI.Abstractions ≥ 10.11.0, Markdig. A chat client
+- Dependencies: Microsoft.Maui.Controls ≥ 11.0.0, Microsoft.Extensions.AI.Abstractions ≥ 11.0.1, Markdig. A chat client
   comes from another package. Tools need `Microsoft.Extensions.AI` for `UseFunctionInvocation()`.
   - OpenAI, `Microsoft.Extensions.AI.OpenAI`: `new OpenAIClient(key).GetChatClient(model).AsIChatClient()`. Any
     OpenAI-compatible API (Azure OpenAI, OpenRouter, Groq, DeepSeek, LM Studio) uses the same client with
@@ -104,9 +104,9 @@ var chat = new AiChatSession(client)
 ## Saving and restoring
 
 ```csharp
-var typeInfo = AIJsonUtilities.DefaultOptions.GetTypeInfo(typeof(IList<ChatMessage>));
+var typeInfo = AIJsonUtilities.DefaultOptions.GetTypeInfo<IList<ChatMessage>>();
 chat.ResponseCompleted += (_, _) => File.WriteAllText(path, JsonSerializer.Serialize(chat.Messages.ToList(), typeInfo));
-chat.Load((IList<ChatMessage>)JsonSerializer.Deserialize(File.ReadAllText(path), typeInfo)!);
+chat.Load(JsonSerializer.Deserialize(File.ReadAllText(path), typeInfo)!);
 ```
 
 Use the `IList<ChatMessage>` type info: `List<ChatMessage>` has none in `AIJsonUtilities.DefaultOptions` without

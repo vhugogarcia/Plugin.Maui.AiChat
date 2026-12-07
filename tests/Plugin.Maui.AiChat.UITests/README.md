@@ -39,7 +39,7 @@ last answer took). The chat's own parts have the automation ids listed in the RE
 ## Setup
 
 - **Every platform:**
-  - the .NET 10 SDK with the MAUI workload;
+  - the .NET 11 SDK with the MAUI workload;
   - Node.js 20 or later, then once `npm ci` in this folder. This installs Appium and its drivers here. The tests start
     this Appium themselves, listening on 127.0.0.1 only and with `APPIUM_HOME` set to this folder, so nothing is
     installed globally.
@@ -69,7 +69,7 @@ cd tests/Plugin.Maui.AiChat.UITests
 Or by hand (also on Windows):
 
 ```bash
-dotnet build tests/Plugin.Maui.AiChat.UITests.HostApp -f net10.0-android
+dotnet build tests/Plugin.Maui.AiChat.UITests.HostApp -f net11.0-android
 UITEST_PLATFORM=android UITEST_UDID=emulator-5554 dotnet test --project tests/Plugin.Maui.AiChat.UITests
 ```
 

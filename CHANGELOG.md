@@ -4,6 +4,15 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** the package targets .NET 11 and .NET MAUI 11 (`net11.0-android`, `-ios`, `-maccatalyst`,
+  `-windows10.0.19041.0`) and needs Microsoft.Maui.Controls 11.0.0 or later. The minimum Android version is 7.0 (API 24)
+  and the minimum Mac Catalyst version is 17, as .NET 11 requires.
+- Microsoft.Extensions.AI.Abstractions 11.0.1 and Markdig 1.6.0.
+
 ## [1.0.1] - 2026-11-10
 
 ### Fixed

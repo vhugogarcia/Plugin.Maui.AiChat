@@ -85,7 +85,7 @@ the tokens of a burst share it.
   back to the end, or sending, starts it again. On Android, a scroll to the end of a row taller than the list stops at
   the row's top, so a plain scroll finishes it.
 - **The keyboard.** On `Loaded`, `KeyboardSafeArea` adds `SoftInput` to the bottom safe area of the view's page (only a
-  page honors it in MAUI 10) unless the app set the page's safe area, and on Android switches the window from panning to
+  page honors it in MAUI) unless the app set the page's safe area, and on Android switches the window from panning to
   resizing until the view unloads.
 - **Weak references.** The view follows `IsBusy` through a binding and `ItemsChanged` through a `WeakEventManager`, so
   a session kept by a view model does not keep a closed page alive.

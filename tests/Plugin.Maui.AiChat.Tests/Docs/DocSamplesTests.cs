@@ -103,19 +103,19 @@ public class DocSamplesTests
         try
         {
             // README: Saving the conversation.
-            var typeInfo = AIJsonUtilities.DefaultOptions.GetTypeInfo(typeof(IList<ChatMessage>));
+            var typeInfo = AIJsonUtilities.DefaultOptions.GetTypeInfo<IList<ChatMessage>>();
 
             chat.ResponseCompleted += (_, _) =>
                 File.WriteAllText(path, JsonSerializer.Serialize(chat.Messages.ToList(), typeInfo));
 
             if (File.Exists(path))
             {
-                chat.Load((IList<ChatMessage>)JsonSerializer.Deserialize(File.ReadAllText(path), typeInfo)!);
+                chat.Load(JsonSerializer.Deserialize(File.ReadAllText(path), typeInfo)!);
             }
 
             await chat.SendAsync("Hi");
             var restored = new AiChatSession(new ScriptedChatClient());
-            restored.Load((IList<ChatMessage>)JsonSerializer.Deserialize(File.ReadAllText(path), typeInfo)!);
+            restored.Load(JsonSerializer.Deserialize(File.ReadAllText(path), typeInfo)!);
 
             Assert.Equal(["Hi", "Hello"], restored.Messages.Select(m => m.Text));
         }

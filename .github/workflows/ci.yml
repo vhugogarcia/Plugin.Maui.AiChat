@@ -20,7 +20,7 @@ permissions:
 
 # The workload set for the SDK in global.json, and the Xcode its iOS workload needs. Update them together.
 env:
-  DOTNET_WORKLOAD_VERSION: 10.0.400.1
+  DOTNET_WORKLOAD_VERSION: 11.0.100.1
   XCODE_VERSION: '26.6'
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
@@ -66,13 +66,13 @@ jobs:
 
     - name: Build the UI test host app
       run: |
-        dotnet build tests/Plugin.Maui.AiChat.UITests.HostApp -f net10.0-android
-        dotnet build tests/Plugin.Maui.AiChat.UITests.HostApp -f net10.0-windows10.0.19041.0
+        dotnet build tests/Plugin.Maui.AiChat.UITests.HostApp -f net11.0-android
+        dotnet build tests/Plugin.Maui.AiChat.UITests.HostApp -f net11.0-windows10.0.19041.0
     - name: Build the sample app
       # In Release, as an app that uses the package is built: this trims the library and runs the trim analysis on it.
       run: |
-        dotnet build samples/Plugin.Maui.AiChat.Sample -c Release -f net10.0-android
-        dotnet build samples/Plugin.Maui.AiChat.Sample -c Release -f net10.0-windows10.0.19041.0
+        dotnet build samples/Plugin.Maui.AiChat.Sample -c Release -f net11.0-android
+        dotnet build samples/Plugin.Maui.AiChat.Sample -c Release -f net11.0-windows10.0.19041.0
 
     - name: Pack
       # Also validates the package: the public API must match between its targets (see CompatibilitySuppressions.xml).
@@ -111,6 +111,6 @@ jobs:
       # In Debug: a Release build of an iOS app is for devices and needs signing.
       run: |
         for project in tests/Plugin.Maui.AiChat.UITests.HostApp samples/Plugin.Maui.AiChat.Sample; do
-          dotnet build "$project" -f net10.0-ios
-          dotnet build "$project" -f net10.0-maccatalyst
+          dotnet build "$project" -f net11.0-ios
+          dotnet build "$project" -f net11.0-maccatalyst
         done

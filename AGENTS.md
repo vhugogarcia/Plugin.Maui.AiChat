@@ -11,7 +11,7 @@ that streams in. The views are made of standard MAUI controls, with no handlers 
 | Path | What it is |
 | --- | --- |
 | `src/Plugin.Maui.AiChat` | The library. |
-| `tests/Plugin.Maui.AiChat.Tests` | Unit tests (xUnit v3, `net10.0`). They cover all of the shared code. |
+| `tests/Plugin.Maui.AiChat.Tests` | Unit tests (xUnit v3, `net11.0`). They cover all of the shared code. |
 | `tests/Plugin.Maui.AiChat.UITests.HostApp` | The app the UI tests drive. Every page is a scenario on a scripted chat client. |
 | `tests/Plugin.Maui.AiChat.UITests` | Appium UI tests (NUnit), screenshot baselines and Appium itself (`package.json`). |
 | `samples/Plugin.Maui.AiChat.Sample` | The sample app: an offline demo model, OpenAI-compatible endpoints, a Markdown playground. |
@@ -39,13 +39,13 @@ dotnet pack src/Plugin.Maui.AiChat -c Release -o artifacts              # NuGet 
 The Windows target builds by default only on Windows. To compile it on macOS or Linux, run:
 
 ```bash
-AICHAT_SINGLE_TARGET=net10.0-windows10.0.19041.0 dotnet build src/Plugin.Maui.AiChat -p:EnableWindowsTargeting=true
+AICHAT_SINGLE_TARGET=net11.0-windows10.0.19041.0 dotnet build src/Plugin.Maui.AiChat -p:EnableWindowsTargeting=true
 ```
 
 ## Conventions
 
 - **Platform code by file suffix.** `*.android.cs`, `*.macios.cs` (iOS and Mac Catalyst), `*.windows.cs` and `*.net.cs`
-  (the plain `net10.0` target) compile only for their target. Every other `.cs` file is shared.
+  (the plain `net11.0` target) compile only for their target. Every other `.cs` file is shared.
 - **Decisions belong in shared code.** Platform files are thin adapters. The only ones are the monospace font name, the
   Android window's keyboard mode and the Android scroll to the end; the clipboard and the launcher go through
   `PlatformActions`.
@@ -70,17 +70,17 @@ These came from the UI tests; the unit tests cannot see them.
 - **No horizontal `ScrollView` inside a list row.** On Android it takes the vertical drags meant for the list, and on
   both platforms it keeps the height it measured first while its content grows. Code wraps and table columns share the
   width instead.
-- **Only a page honors the keyboard in its safe area** in .NET MAUI 10, and an Android window pans by default.
+- **Only a page honors the keyboard in its safe area** in .NET MAUI, and an Android window pans by default.
   `KeyboardSafeArea` handles both; check the keyboard on both platforms after layout changes.
 - **The list measures a row after its content changes**, so following the end reacts to rows' `SizeChanged`, and a row
   that shrinks for a moment moves the offset up without the user. `FollowEnd` tells those apart.
-- **The app's implicit styles reach the view's parts** (an explicit `Style` does not keep them out in MAUI 10), so the
+- **The app's implicit styles reach the view's parts** (an explicit `Style` does not keep them out in MAUI), so the
   views set every property that matters for their look.
 
 ## Tests
 
 - **Write the failing test first**, then the code.
-- **Unit tests** run on `net10.0` without a device. The coverage gate is 100% line and branch for the shared code.
+- **Unit tests** run on `net11.0` without a device. The coverage gate is 100% line and branch for the shared code.
   `ScriptedChatClient` answers with scripted streams; tool approval is tested against the real
   `FunctionInvokingChatClient`.
 - **UI tests** check what only a device shows: the keyboard, scrolling, following the end, taps in list rows, and

@@ -40,14 +40,14 @@ managed code, with no setup call and no framework to adopt.
 dotnet add package Plugin.Maui.AiChat
 ```
 
-There is nothing to register in `MauiProgram.cs`. The package needs .NET 10 with .NET MAUI 10, and supports these
+There is nothing to register in `MauiProgram.cs`. The package needs .NET 11 with .NET MAUI 11, and supports these
 platform versions:
 
 | Platform | Minimum version |
 | --- | --- |
-| Android | 5.0 (API 21) |
+| Android | 7.0 (API 24) |
 | iOS | 15 |
-| Mac Catalyst | 15 |
+| Mac Catalyst | 17 |
 | Windows | 10 version 1809 (10.0.17763) |
 
 ## Quick start
@@ -158,14 +158,14 @@ var chat = new AiChatSession(client)
 start:
 
 ```csharp
-var typeInfo = AIJsonUtilities.DefaultOptions.GetTypeInfo(typeof(IList<ChatMessage>));
+var typeInfo = AIJsonUtilities.DefaultOptions.GetTypeInfo<IList<ChatMessage>>();
 
 chat.ResponseCompleted += (_, _) =>
     File.WriteAllText(path, JsonSerializer.Serialize(chat.Messages.ToList(), typeInfo));
 
 if (File.Exists(path))
 {
-    chat.Load((IList<ChatMessage>)JsonSerializer.Deserialize(File.ReadAllText(path), typeInfo)!);
+    chat.Load(JsonSerializer.Deserialize(File.ReadAllText(path), typeInfo)!);
 }
 ```
 
@@ -238,7 +238,7 @@ images are not loaded, their alt text shows instead; HTML shows as text.
 ## Platform notes
 
 - **The keyboard.** The view keeps the message field above the keyboard with the conversation in view:
-  - it adds the keyboard (`SafeAreaRegions.SoftInput`) to the bottom safe area of its page, which in .NET MAUI 10 only a
+  - it adds the keyboard (`SafeAreaRegions.SoftInput`) to the bottom safe area of its page, which in .NET MAUI only a
     page honors;
   - on Android, while the chat is on screen, the window resizes for the keyboard instead of panning, and the app's
     own setting comes back when the chat leaves the screen.
@@ -262,7 +262,7 @@ works offline with a demo model that streams canned answers, and with any OpenAI
 | Model | The demo model, or OpenAI, Ollama and other OpenAI-compatible endpoints, with the key in secure storage |
 
 ```bash
-dotnet build samples/Plugin.Maui.AiChat.Sample -t:Run -f net10.0-android
+dotnet build samples/Plugin.Maui.AiChat.Sample -t:Run -f net11.0-android
 ```
 
 ## For AI coding assistants

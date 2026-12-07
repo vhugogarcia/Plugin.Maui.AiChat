@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Plugin.Maui.AiChat.Platform;
 
 /// <summary>
-/// The two calls into platform services. They are settable because the unit tests run on the plain net10.0 target,
+/// The two calls into platform services. They are settable because the unit tests run on the plain net11.0 target,
 /// which has no clipboard or launcher.
 /// </summary>
 internal static class PlatformActions

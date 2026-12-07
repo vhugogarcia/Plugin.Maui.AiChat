@@ -1,7 +1,7 @@
 namespace Plugin.Maui.AiChat.Controls;
 
 /// <summary>
-/// Keeps the message field above the keyboard with the conversation still in view. In .NET MAUI 10 only a page honors
+/// Keeps the message field above the keyboard with the conversation still in view. In .NET MAUI only a page honors
 /// the keyboard (<see cref="SafeAreaRegions.SoftInput"/>) in its safe area, and an Android window pans for the keyboard
 /// instead of resizing; either way the whole page slides up and the messages leave the screen while the user types.
 /// </summary>
